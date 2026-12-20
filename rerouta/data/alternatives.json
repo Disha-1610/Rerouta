@@ -1,0 +1,101 @@
+{
+  "note": "Sample recovery data for demo only. Fares, timings, and reliability values are made-up sample values.",
+  "options": [
+    {
+      "id": "TR-1310",
+      "type": "train",
+      "from": "HWH",
+      "to": "NDLS",
+      "departs_at": "2026-12-20T13:10:00+05:30",
+      "arrives_at": "2026-12-21T06:00:00+05:30",
+      "price_inr": 1850,
+      "seats_available": 12,
+      "reliability": 0.90,
+      "onward_train_id": null
+    },
+    {
+      "id": "TR-1400",
+      "type": "train",
+      "from": "HWH",
+      "to": "NDLS",
+      "departs_at": "2026-12-20T14:00:00+05:30",
+      "arrives_at": "2026-12-21T07:30:00+05:30",
+      "price_inr": 1600,
+      "seats_available": 0,
+      "reliability": 0.85,
+      "onward_train_id": null
+    },
+    {
+      "id": "TR-1430-SDAH",
+      "type": "train",
+      "from": "SDAH",
+      "to": "NDLS",
+      "departs_at": "2026-12-20T14:30:00+05:30",
+      "arrives_at": "2026-12-21T08:00:00+05:30",
+      "price_inr": 1700,
+      "seats_available": 8,
+      "reliability": 0.88,
+      "onward_train_id": null
+    },
+    {
+      "id": "TR-1500",
+      "type": "train",
+      "from": "HWH",
+      "to": "NDLS",
+      "departs_at": "2026-12-20T15:00:00+05:30",
+      "arrives_at": "2026-12-21T08:15:00+05:30",
+      "price_inr": 2100,
+      "seats_available": 18,
+      "reliability": 0.92,
+      "onward_train_id": null
+    },
+    {
+      "id": "TR-1830",
+      "type": "train",
+      "from": "HWH",
+      "to": "NDLS",
+      "departs_at": "2026-12-20T18:30:00+05:30",
+      "arrives_at": "2026-12-21T11:30:00+05:30",
+      "price_inr": 1550,
+      "seats_available": 25,
+      "reliability": 0.95,
+      "onward_train_id": null
+    },
+    {
+      "id": "TR-ASN-1730",
+      "type": "train",
+      "from": "ASN",
+      "to": "NDLS",
+      "departs_at": "2026-12-20T17:30:00+05:30",
+      "arrives_at": "2026-12-21T09:45:00+05:30",
+      "price_inr": 1450,
+      "seats_available": 10,
+      "reliability": 0.88,
+      "onward_train_id": null
+    },
+    {
+      "id": "CAB-HWH-ASN",
+      "type": "cab",
+      "from": "HWH",
+      "to": "ASN",
+      "departs_at": "2026-12-20T13:30:00+05:30",
+      "arrives_at": "2026-12-20T16:45:00+05:30",
+      "price_inr": 3800,
+      "seats_available": 3,
+      "reliability": 0.82,
+      "onward_train_id": "TR-ASN-1730"
+    },
+    {
+      "id": "BUS-HWH-ASN",
+      "type": "bus",
+      "from": "HWH",
+      "to": "ASN",
+      "departs_at": "2026-12-20T13:45:00+05:30",
+      "arrives_at": "2026-12-20T17:15:00+05:30",
+      "price_inr": 450,
+      "seats_available": 15,
+      "reliability": 0.75,
+      "onward_train_id": "TR-ASN-1730"
+    }
+  ]
+}

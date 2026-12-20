@@ -1,0 +1,171 @@
+{
+  "request_id": "J-001:C1:2026-12-20T10:30:00+05:30",
+  "facts": {
+    "schema_version": "1.0",
+    "journey_id": "J-001",
+    "connection_id": "C1",
+    "emitted_at": "2026-12-20T10:30:00+05:30",
+    "phase": "RUNNING",
+    "wake_downstream": true,
+    "priority": "HIGH",
+    "arriving_train": {
+      "train_no": "12000",
+      "run_start_date": "2026-12-20",
+      "running_status": "RUNNING",
+      "delay_minutes": 65,
+      "delay_trend": "GROWING",
+      "last_station": "KGP",
+      "last_station_crossed_at": "2026-12-20T10:00:00+05:30",
+      "scheduled_arrival": "2026-12-20T12:10:00+05:30",
+      "expected_arrival": "2026-12-20T13:15:00+05:30",
+      "arrival_is_actual": false,
+      "platform": "14",
+      "platform_confirmed": true,
+      "platform_changed": false
+    },
+    "departing_train": {
+      "train_no": "12001",
+      "run_start_date": "2026-12-20",
+      "running_status": "RUNNING",
+      "delay_minutes": 0,
+      "scheduled_departure": "2026-12-20T13:00:00+05:30",
+      "expected_departure": "2026-12-20T13:00:00+05:30",
+      "platform": "3",
+      "platform_confirmed": true
+    },
+    "connection": {
+      "station": "HWH",
+      "min_transfer_minutes": 30,
+      "boarding_cutoff_minutes": 5
+    },
+    "data_quality": {
+      "source": "seed",
+      "fetched_at": "2026-12-20T10:05:00+05:30",
+      "staleness_minutes": 25.0,
+      "frozen": false,
+      "jump_unconfirmed": false,
+      "source_conflict": false,
+      "movement_verified": true,
+      "missing_fields": []
+    },
+    "events": [
+      {
+        "type": "DELAY_CHANGE",
+        "priority": "NORMAL",
+        "evidence": [
+          {
+            "field": "arriving_train.delay_minutes",
+            "value": 65
+          }
+        ],
+        "reason": "Delay changed by +30 minutes to 65 minutes."
+      },
+      {
+        "type": "BUFFER_CROSSED",
+        "priority": "HIGH",
+        "evidence": [
+          {
+            "field": "arriving_train.delay_minutes",
+            "value": 65
+          },
+          {
+            "field": "arriving_train.expected_arrival",
+            "value": "2026-12-20T13:15:00+05:30"
+          }
+        ],
+        "reason": "Expected arrival is after the departing train's scheduled departure."
+      }
+    ],
+    "history_summary": "delay: 0 -> 35 -> 65, trend: growing"
+  },
+  "uncertainty": {
+    "can_compute": true,
+    "confidence": 0.66,
+    "confidence_level": "MEDIUM",
+    "eta_window": {
+      "expected": "2026-12-20T13:15:00+05:30",
+      "sigma_late_min": 44.2,
+      "sigma_early_min": 17.0
+    },
+    "departing_sigma_min": 3.0,
+    "penalties": [
+      {
+        "code": "STALE",
+        "factor": 0.66
+      }
+    ]
+  },
+  "risk": {
+    "risk_level": "LIKELY_MISS",
+    "p_miss": 0.998,
+    "slack_minutes": -50.0,
+    "urgency": "ACT_NOW",
+    "minutes_until_boarding_closes": 145.0,
+    "stable": true,
+    "reason_codes": [
+      "BUFFER_NEGATIVE",
+      "DELAY_GROWING"
+    ]
+  },
+  "recovery": {
+    "status": "PLAN_READY",
+    "mode": "COMMIT",
+    "committed": true,
+    "primary_option": {
+      "type": "train",
+      "id": "TR-1500",
+      "departs_at": "2026-12-20T15:00:00+05:30",
+      "arrives_at": "2026-12-21T08:15:00+05:30",
+      "price_inr": 2100,
+      "margin_minutes": 95,
+      "flags": []
+    },
+    "alternatives": [
+      {
+        "type": "cab",
+        "id": "CAB-HWH-ASN",
+        "departs_at": "2026-12-20T13:30:00+05:30",
+        "arrives_at": "2026-12-21T09:45:00+05:30",
+        "price_inr": 3800,
+        "margin_minutes": 5,
+        "flags": [
+          "TIGHT_MARGIN"
+        ]
+      },
+      {
+        "type": "train",
+        "id": "TR-1830",
+        "departs_at": "2026-12-20T18:30:00+05:30",
+        "arrives_at": "2026-12-21T11:30:00+05:30",
+        "price_inr": 1550,
+        "margin_minutes": 305,
+        "flags": []
+      }
+    ],
+    "leave_station_at": "2026-12-20T13:25:00+05:30",
+    "confidence_used": "MEDIUM",
+    "traveler_message": "Recommended primary option TR-1500 with backup alternatives; all options verified reachable.",
+    "rationale_codes": [
+      "EARLIEST_ARRIVAL_FIRST"
+    ],
+    "missing_fields": [],
+    "rejected_options": [
+      {
+        "id": "TR-1310",
+        "reason_code": "DEPARTS_BEFORE_YOU_CAN_LEAVE"
+      },
+      {
+        "id": "TR-1400",
+        "reason_code": "NO_SEATS"
+      },
+      {
+        "id": "TR-1430-SDAH",
+        "reason_code": "WRONG_PICKUP_STATION"
+      },
+      {
+        "id": "BUS-HWH-ASN",
+        "reason_code": "ONWARD_TRAIN_MISSED"
+      }
+    ]
+  }
+}

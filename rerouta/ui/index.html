@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rerouta — Connection Risk &amp; Recovery</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <h1 class="brand">Rerouta</h1>
+        <span class="route-pill">BBS &rarr; HWH &rarr; NDLS</span>
+        <div class="mode-tabs" role="tablist" aria-label="Scenario mode">
+          <button id="tab-replay" class="mode-tab active" type="button" role="tab" aria-selected="true">
+            Replay scenarios
+          </button>
+          <button id="tab-custom" class="mode-tab" type="button" role="tab" aria-selected="false">
+            Try your own
+          </button>
+        </div>
+        <span id="tick-counter" class="tick-counter" aria-live="polite">Update 0 of 3</span>
+      </div>
+      <div id="replay-controls" class="controls">
+        <button id="btn-simulate" class="btn btn-primary" type="button">
+          Simulate new update
+        </button>
+        <button id="btn-reset" class="btn btn-secondary" type="button">
+          Reset
+        </button>
+      </div>
+    </header>
+
+    <section class="how-to-box" aria-label="How to try this">
+      <strong>How to try this:</strong>
+      Use <em>Replay scenarios</em> to step through a 3-stage train delay, or switch to
+      <em>Try your own</em> to enter custom timings and run the real Monitor, Uncertainty, Risk,
+      and Recovery agents.
+    </section>
+
+    <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+    <main class="workspace">
+      <section class="main-column">
+        <section id="custom-panel" class="card custom-panel hidden" aria-labelledby="custom-heading">
+          <div class="section-header">
+            <h2 id="custom-heading">Custom Scenario</h2>
+            <span class="mode-badge mode-custom">CUSTOM</span>
+          </div>
+          <p class="custom-note">
+            Agents run for real on the timings you enter. Train data is user-supplied.
+            NTES is the data source we would plug in for production.
+          </p>
+
+          <div class="preset-bar" aria-label="Presets">
+            <span class="preset-label">Presets:</span>
+            <button class="btn-preset" type="button" data-preset="perfect">Perfect timing</button>
+            <button class="btn-preset" type="button" data-preset="tight">Tight but safe</button>
+            <button class="btn-preset" type="button" data-preset="likely_miss">Likely miss</button>
+            <button class="btn-preset" type="button" data-preset="already_missed">Already missed</button>
+            <button class="btn-preset" type="button" data-preset="stale">Stale data</button>
+          </div>
+
+          <form id="custom-form" class="custom-form">
+            <label class="field field-wide">
+              <span>Route</span>
+              <select id="input-route" name="route_id" required></select>
+            </label>
+            <label class="field">
+              <span>Train 1 scheduled arrival (IST)</span>
+              <input id="input-sched-arr" name="train1_scheduled_arrival" type="time" value="12:10" required />
+            </label>
+            <label class="field">
+              <span>Train 1 delay (minutes)</span>
+              <input id="input-delay" name="train1_delay_minutes" type="number" min="0" max="1440" value="45" required />
+            </label>
+            <label class="field">
+              <span>Connecting departure (IST)</span>
+              <input id="input-sched-dep" name="connecting_scheduled_departure" type="time" value="13:00" required />
+            </label>
+            <label class="field">
+              <span>Min transfer (minutes)</span>
+              <input id="input-min-transfer" name="min_transfer_minutes" type="number" min="0" max="180" value="15" required />
+            </label>
+            <label class="field">
+              <span>Data age (minutes)</span>
+              <input id="input-data-age" name="data_age_minutes" type="number" min="0" max="1440" value="0" required />
+            </label>
+            <label class="field">
+              <span>Arrival platform (optional)</span>
+              <input id="input-platform" name="platform" type="text" placeholder="e.g. 14" />
+            </label>
+            <label class="field field-checkbox">
+              <input id="input-platform-changed" name="platform_changed" type="checkbox" />
+              <span>Platform changed (+5 min walk)</span>
+            </label>
+            <div class="form-actions">
+              <button id="btn-run-custom" class="btn btn-primary" type="submit">
+                Run agents on these timings
+              </button>
+              <span id="custom-loading" class="loading-text hidden">Running agents...</span>
+            </div>
+          </form>
+        </section>
+
+        <div id="empty-state" class="card empty-state">
+          <p id="empty-state-text">
+            Press <strong>Simulate new update</strong> to replay the first train status snapshot.
+          </p>
+        </div>
+
+        <div id="dashboard" class="dashboard hidden">
+          <div class="result-mode-row">
+            <span id="result-mode-badge" class="mode-badge mode-replay">REPLAY</span>
+          </div>
+
+          <section id="change-banner" class="change-banner hidden" aria-live="polite">
+            <div id="change-title" class="change-title"></div>
+            <div id="change-details" class="change-details"></div>
+          </section>
+
+          <section class="card fog-section" aria-labelledby="fog-heading">
+            <div class="section-header">
+              <h2 id="fog-heading">Arrival Uncertainty (Fog Band)</h2>
+              <div class="chips">
+                <span id="chip-data-age" class="chip">Data 0 min old</span>
+                <span id="chip-confidence" class="chip chip-confidence">HIGH</span>
+              </div>
+            </div>
+
+            <div class="timeline-wrapper">
+              <div id="timeline-track" class="timeline-track">
+                <div id="fog-band" class="fog-band"></div>
+                <div id="marker-sched-arr" class="marker marker-sched">
+                  <span class="marker-dot"></span>
+                  <span class="marker-label">Sched Arr <strong id="val-sched-arr">--:--</strong></span>
+                </div>
+                <div id="marker-exp-arr" class="marker marker-expected">
+                  <span class="marker-dot"></span>
+                  <span class="marker-label">Expected <strong id="val-exp-arr">--:--</strong></span>
+                </div>
+                <div id="marker-cutoff" class="marker marker-cutoff">
+                  <span class="marker-dot"></span>
+                  <span class="marker-label">Closes <strong id="val-cutoff">--:--</strong></span>
+                </div>
+                <div id="marker-dep" class="marker marker-dep">
+                  <span class="marker-dot"></span>
+                  <span class="marker-label">Departs <strong id="val-dep">--:--</strong></span>
+                </div>
+              </div>
+              <div class="fog-range-caption">
+                <span>Earliest: <strong id="val-earliest">--:--</strong></span>
+                <span>Latest: <strong id="val-latest">--:--</strong></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="card risk-section" aria-labelledby="risk-heading">
+            <div class="section-header">
+              <h2 id="risk-heading">Connection Risk</h2>
+              <div class="risk-readout">
+                <span id="risk-level-badge" class="risk-badge">WATCH</span>
+                <span id="risk-percent" class="risk-percent">0%</span>
+              </div>
+            </div>
+            <div class="risk-bar" role="img" aria-label="Miss probability meter">
+              <div class="risk-segment seg-safe" data-band="SAFE">SAFE &lt;10%</div>
+              <div class="risk-segment seg-watch" data-band="WATCH">WATCH 10–35%</div>
+              <div class="risk-segment seg-at-risk" data-band="AT_RISK">AT RISK 35–70%</div>
+              <div class="risk-segment seg-likely" data-band="LIKELY_MISS">LIKELY MISS &gt;70%</div>
+              <div id="risk-pointer" class="risk-pointer"></div>
+            </div>
+          </section>
+
+          <section class="card recovery-section" aria-labelledby="recovery-heading">
+            <div class="section-header">
+              <h2 id="recovery-heading">Recovery Options</h2>
+              <span id="recovery-status-label" class="chip">Gate closed</span>
+            </div>
+
+            <p id="recovery-closed-msg" class="muted">
+              Connection risk does not require recovery yet.
+            </p>
+            <p id="traveler-message" class="traveler-message hidden"></p>
+
+            <div id="option-cards" class="option-cards"></div>
+
+            <details id="rejected-details" class="rejected-details hidden">
+              <summary id="rejected-summary">Not available (0)</summary>
+              <ul id="rejected-list" class="rejected-list"></ul>
+            </details>
+          </section>
+        </div>
+      </section>
+
+      <aside class="trace-column card" aria-labelledby="trace-heading">
+        <div class="section-header">
+          <h2 id="trace-heading">Agent Trace</h2>
+          <span id="trace-tick-badge" class="chip">Idle</span>
+        </div>
+        <div id="trace-list" class="trace-list">
+          <p class="muted">No agent steps recorded yet.</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

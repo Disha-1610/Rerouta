@@ -1,0 +1,87 @@
+{
+  "request_id": "J-001:C1:2026-12-20T08:00:00+05:30",
+  "facts": {
+    "schema_version": "1.0",
+    "journey_id": "J-001",
+    "connection_id": "C1",
+    "emitted_at": "2026-12-20T08:00:00+05:30",
+    "phase": "RUNNING",
+    "wake_downstream": true,
+    "priority": "NORMAL",
+    "arriving_train": {
+      "train_no": "12000",
+      "run_start_date": "2026-12-20",
+      "running_status": "RUNNING",
+      "delay_minutes": 0,
+      "delay_trend": "UNKNOWN",
+      "last_station": "BLS",
+      "last_station_crossed_at": "2026-12-20T07:50:00+05:30",
+      "scheduled_arrival": "2026-12-20T12:10:00+05:30",
+      "expected_arrival": "2026-12-20T12:10:00+05:30",
+      "arrival_is_actual": false,
+      "platform": "9",
+      "platform_confirmed": false,
+      "platform_changed": false
+    },
+    "departing_train": {
+      "train_no": "12001",
+      "run_start_date": "2026-12-20",
+      "running_status": "RUNNING",
+      "delay_minutes": 0,
+      "scheduled_departure": "2026-12-20T13:00:00+05:30",
+      "expected_departure": "2026-12-20T13:00:00+05:30",
+      "platform": "3",
+      "platform_confirmed": true
+    },
+    "connection": {
+      "station": "HWH",
+      "min_transfer_minutes": 30,
+      "boarding_cutoff_minutes": 5
+    },
+    "data_quality": {
+      "source": "seed",
+      "fetched_at": "2026-12-20T07:59:30+05:30",
+      "staleness_minutes": 0.5,
+      "frozen": false,
+      "jump_unconfirmed": false,
+      "source_conflict": false,
+      "movement_verified": true,
+      "missing_fields": []
+    },
+    "events": [],
+    "history_summary": "delay: 0, trend: unknown"
+  },
+  "uncertainty": {
+    "can_compute": true,
+    "confidence": 0.89,
+    "confidence_level": "HIGH",
+    "eta_window": {
+      "expected": "2026-12-20T12:10:00+05:30",
+      "sigma_late_min": 30.25,
+      "sigma_early_min": 24.2
+    },
+    "departing_sigma_min": 3.0,
+    "penalties": [
+      {
+        "code": "STALE",
+        "factor": 0.99
+      },
+      {
+        "code": "PLATFORM_UNCONFIRMED",
+        "factor": 0.9
+      }
+    ]
+  },
+  "risk": {
+    "risk_level": "WATCH",
+    "p_miss": 0.311,
+    "slack_minutes": 15.0,
+    "urgency": "WATCH",
+    "minutes_until_boarding_closes": 295.0,
+    "stable": false,
+    "reason_codes": []
+  },
+  "recovery": {
+    "gate": "CLOSED"
+  }
+}

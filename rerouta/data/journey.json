@@ -1,0 +1,39 @@
+{
+  "journey_id": "J-001",
+  "passenger": {
+    "name": "Demo Passenger",
+    "pnr": "1234567890"
+  },
+  "legs": [
+    {
+      "leg_id": "L1",
+      "train_no": "12000",
+      "run_start_date": "2026-12-20",
+      "train_name": "Sample Express A",
+      "from_station": "BBS",
+      "to_station": "HWH",
+      "scheduled_departure": "2026-12-20T06:00:00+05:30",
+      "scheduled_arrival": "2026-12-20T12:10:00+05:30"
+    },
+    {
+      "leg_id": "L2",
+      "train_no": "12001",
+      "run_start_date": "2026-12-20",
+      "train_name": "Sample Express B",
+      "from_station": "HWH",
+      "to_station": "NDLS",
+      "scheduled_departure": "2026-12-20T13:00:00+05:30",
+      "scheduled_arrival": "2026-12-21T05:00:00+05:30"
+    }
+  ],
+  "connections": [
+    {
+      "connection_id": "C1",
+      "arriving_leg": "L1",
+      "departing_leg": "L2",
+      "station": "HWH",
+      "min_transfer_minutes": 30,
+      "boarding_cutoff_minutes": 5
+    }
+  ]
+}

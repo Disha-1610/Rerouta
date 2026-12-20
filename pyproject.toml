@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rerouta"
+version = "0.1.0"
+description = "Connection risk and recovery for one train journey."
+requires-python = ">=3.12"
+dependencies = [
+    "boto3>=1.35",
+    "fastapi>=0.115",
+    "httpx>=0.27",
+    "pydantic>=2",
+    "uvicorn>=0.32",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[tool.setuptools.packages.find]
+include = ["rerouta*"]
+
+[tool.setuptools.package-data]
+"rerouta" = ["data/*.json", "ui/*", "adapters/llm/prompts/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["live: live AWS Bedrock test (skipped unless RUN_LIVE=1)"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["rerouta", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
