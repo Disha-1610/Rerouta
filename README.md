@@ -1,6 +1,6 @@
 # Rerouta
 
-**Rerouta** is an agentic, multimodal journey-recovery system that monitors a connecting train trip (`BBS -> HWH` on `12000`, then `HWH -> NDLS` on `12001`), quantifies arrival uncertainty and connection-miss risk under stale or changing data, and plans feasible backup journeys (alternate trains, cab/bus + onward train) when a connection is at risk.
+**Rerouta** is an agentic, multimodal journey-recovery system that monitors a connecting train trip (for example : `BBS -> HWH` on `12000`, then `HWH -> NDLS` on `12001`), quantifies arrival uncertainty and connection-miss risk under stale or changing data, and plans feasible backup journeys (alternate trains, cab/bus + onward train) when a connection is at risk.
 
 ## Key Ideas
 
